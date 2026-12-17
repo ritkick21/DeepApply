@@ -1,0 +1,317 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user preferences, flexible location settings, and structured master base resume.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200,
+          "format": "email",
+          "description": "User email address (private to owner)."
+        },
+        "targetRoles": {
+          "type": "array",
+          "description": "Target role titles for automated discovery (max 30)."
+        },
+        "workModes": {
+          "type": "array",
+          "description": "Allowed work modes: remote, hybrid, onsite (max 3)."
+        },
+        "experienceLevels": {
+          "type": "array",
+          "description": "Target experience levels: internship, entry, mid, senior, staff (max 5; empty means all)."
+        },
+        "preferredLocations": {
+          "type": "array",
+          "description": "Desired in-person/hybrid cities or metro hubs (max 15)."
+        },
+        "locationLeniencyMiles": {
+          "type": "number",
+          "description": "Allowed radius leniency in miles around desired in-person cities (0 to 100)."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["dark", "light"],
+          "description": "Preferred UI color theme."
+        },
+        "educationStage": {
+          "type": "string",
+          "enum": ["bs_undergrad", "high_school", "bs_grad", "ms_student_or_grad", "phd", "any"],
+          "description": "Candidate academic scope used to strictly exclude incompatible degree postings."
+        },
+        "autofillVault": {
+          "type": "object",
+          "description": "Recurring application fields (identity, editable/clearable street address & country, links, school/GPA/graduation, work authorization, optional clearable EEO disclosures, up to 120 customAnswers, and up to 150 contextualAnswers tagged with company/job context) synced for Chrome extension AI autofill."
+        },
+        "baseResume": {
+          "type": "object",
+          "description": "Structured master resume sections parsed from uploaded PDF/text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "targetRoles",
+        "workModes",
+        "preferredLocations",
+        "locationLeniencyMiles",
+        "theme",
+        "baseResume",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "JobApplication": {
+      "title": "JobApplication",
+      "description": "A discovered or manually imported job opportunity tracked through the auto-apply pipeline.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique job document identifier."
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Job role title."
+        },
+        "company": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Hiring organization name."
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Job city/region or Remote."
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["remote", "hybrid", "onsite"],
+          "description": "Position work mode."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["internship", "entry", "mid", "senior", "staff"],
+          "description": "Classified experience/seniority level for the position."
+        },
+        "requiredEducation": {
+          "type": "string",
+          "enum": ["high_school", "bachelors", "masters", "phd", "any"],
+          "description": "Detected minimum or exclusive degree requirement for scope eligibility filtering."
+        },
+        "locationMatchNote": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Explanation of exact or leniency-based location match."
+        },
+        "salaryRange": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Listed compensation range or empty string."
+        },
+        "applyUrl": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "External application portal URL."
+        },
+        "sourceLabel": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Discovery source or Manual Import."
+        },
+        "postedDate": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Reported posting date or recency label."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 15000,
+          "description": "Normalized job description and qualifications."
+        },
+        "requiredSkills": {
+          "type": "array",
+          "description": "Extracted core technical/domain skills (max 40)."
+        },
+        "matchScore": {
+          "type": "number",
+          "description": "Resume-to-job skill fit percentage (0 to 100)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["discovered", "queued", "packet_ready", "applied", "interview", "offer", "archived"],
+          "description": "Current application pipeline stage."
+        },
+        "hasPacket": {
+          "type": "boolean",
+          "description": "Whether an AI-tailored resume packet exists for this role."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "User tracking notes and interview reminders."
+        },
+        "appliedAt": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO date when marked applied, or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "title",
+        "company",
+        "location",
+        "workMode",
+        "locationMatchNote",
+        "salaryRange",
+        "applyUrl",
+        "sourceLabel",
+        "postedDate",
+        "description",
+        "requiredSkills",
+        "matchScore",
+        "status",
+        "hasPacket",
+        "notes",
+        "appliedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TailoredPacket": {
+      "title": "TailoredPacket",
+      "description": "AI-tailored resume, bullet diff rationales, skill gap breakdown, cover letter, and screening answers for a tracked job.",
+      "type": "object",
+      "properties": {
+        "jobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Associated job document ID."
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "tailoredResume": {
+          "type": "object",
+          "description": "Structured role-tailored resume content."
+        },
+        "matchedSkills": {
+          "type": "array",
+          "description": "Skills shared between base resume and JD (max 50)."
+        },
+        "missingSkills": {
+          "type": "array",
+          "description": "Skills mentioned in JD not strongly represented in base resume (max 50)."
+        },
+        "diffHighlights": {
+          "type": "array",
+          "description": "List of bullet/section edits with original, tailored, and rationale (max 30)."
+        },
+        "coverLetter": {
+          "type": "string",
+          "maxLength": 8000,
+          "description": "Role-specific cover letter draft."
+        },
+        "screeningQA": {
+          "type": "array",
+          "description": "Prepared answers to common ATS screening questions (max 10)."
+        },
+        "tailorSummary": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "Short summary of tailoring strategy applied for this role."
+        },
+        "atsAudit": {
+          "type": "object",
+          "description": "JobOwl categorized ATS keyword audit and Juicebox weighted candidate scoring breakdown."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "jobId",
+        "uid",
+        "tailoredResume",
+        "matchedSkills",
+        "missingSkills",
+        "diffHighlights",
+        "coverLetter",
+        "screeningQA",
+        "tailorSummary",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences and master base resume, readable and writable only by the owner."
+    },
+    "/users/{userId}/jobs/{jobId}": {
+      "schema": { "$ref": "#/entities/JobApplication" },
+      "description": "Owner-scoped discovered and imported jobs tracked across the application pipeline."
+    },
+    "/users/{userId}/packets/{jobId}": {
+      "schema": { "$ref": "#/entities/TailoredPacket" },
+      "description": "Owner-scoped tailored resume and application packet documents linked to a parent job."
+    }
+  }
+}

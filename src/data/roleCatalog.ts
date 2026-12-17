@@ -1,0 +1,270 @@
+export interface RoleTrack {
+  id: string;
+  label: string;
+  shortLabel: string;
+  starterRoles: string[];
+  roles: string[];
+}
+
+export const MAX_TARGET_ROLES = 30;
+
+export const ROLE_TRACKS: RoleTrack[] = [
+  {
+    id: 'devops_cloud_sre',
+    label: 'DevOps, Cloud & SRE',
+    shortLabel: 'DevOps & Cloud',
+    starterRoles: [
+      'DevOps Manager',
+      'DevOps Engineer',
+      'Site Reliability Engineer',
+      'Platform Engineer',
+      'Cloud Infrastructure Engineer',
+    ],
+    roles: [
+      'DevOps Manager',
+      'Senior DevOps Engineer',
+      'DevOps Engineer',
+      'Site Reliability Engineer',
+      'SRE Manager',
+      'Platform Engineer',
+      'Platform Engineering Manager',
+      'Cloud Infrastructure Engineer',
+      'Cloud Architect',
+      'Infrastructure Engineer',
+      'Infrastructure Engineering Manager',
+      'Kubernetes Engineer',
+      'Release Manager',
+      'Release Engineer',
+      'Build & Release Engineer',
+      'CI/CD Engineer',
+      'Cloud Operations Engineer',
+      'Production Engineer',
+      'Systems Reliability Engineer',
+    ],
+  },
+  {
+    id: 'software_engineering',
+    label: 'Software Engineering',
+    shortLabel: 'Software Eng',
+    starterRoles: [
+      'Software Engineer',
+      'Backend Software Engineer',
+      'Full Stack Software Engineer',
+      'Distributed Systems Engineer',
+      'Engineering Manager',
+    ],
+    roles: [
+      'Software Engineer',
+      'Senior Software Engineer',
+      'Staff Software Engineer',
+      'Principal Software Engineer',
+      'Backend Software Engineer',
+      'Full Stack Software Engineer',
+      'Distributed Systems Engineer',
+      'API & Platform Software Engineer',
+      'Engineering Manager',
+      'Software Development Manager',
+      'Technical Lead',
+      'Application Engineer',
+      'Core Infrastructure Engineer',
+      'Developer Productivity Engineer',
+      'QA Automation Engineer',
+      'SDET (Software Development Engineer in Test)',
+    ],
+  },
+  {
+    id: 'ai_ml_data',
+    label: 'AI, ML & Data',
+    shortLabel: 'AI / ML & Data',
+    starterRoles: [
+      'Machine Learning Engineer',
+      'AI Engineer',
+      'MLOps Engineer',
+      'Data Engineer',
+      'Applied Scientist',
+    ],
+    roles: [
+      'Machine Learning Engineer',
+      'AI Engineer',
+      'LLM / Generative AI Engineer',
+      'MLOps Engineer',
+      'ML Infrastructure Engineer',
+      'Applied Scientist',
+      'Research Scientist',
+      'Research Engineer',
+      'Data Engineer',
+      'Analytics Engineer',
+      'Data Scientist',
+      'Computer Vision Engineer',
+      'NLP Engineer',
+      'AI Platform Engineer',
+      'Data Platform Manager',
+    ],
+  },
+  {
+    id: 'security_infosec',
+    label: 'Security & InfoSec',
+    shortLabel: 'Security',
+    starterRoles: [
+      'DevSecOps Engineer',
+      'Cloud Security Engineer',
+      'Security Engineer',
+      'Application Security Engineer',
+    ],
+    roles: [
+      'DevSecOps Engineer',
+      'Cloud Security Engineer',
+      'Security Engineer',
+      'Application Security Engineer',
+      'Infrastructure Security Engineer',
+      'Security Operations Manager',
+      'Product Security Engineer',
+      'Detection & Response Engineer',
+      'IAM Engineer',
+      'Security Architect',
+      'Penetration Tester',
+    ],
+  },
+  {
+    id: 'systems_embedded',
+    label: 'Systems & Embedded',
+    shortLabel: 'Systems',
+    starterRoles: [
+      'Systems Engineer',
+      'Embedded Software Engineer',
+      'Linux Systems Engineer',
+      'Network Engineer',
+    ],
+    roles: [
+      'Systems Engineer',
+      'Embedded Software Engineer',
+      'Firmware Engineer',
+      'Linux Kernel Engineer',
+      'Linux Systems Engineer',
+      'Network Engineer',
+      'Network Reliability Engineer',
+      'Robotics Software Engineer',
+      'Hardware Verification Engineer',
+      'GPU / Performance Engineer',
+      'Database Internals Engineer',
+    ],
+  },
+  {
+    id: 'frontend_mobile',
+    label: 'Frontend & Mobile',
+    shortLabel: 'Frontend & Mobile',
+    starterRoles: [
+      'Frontend Software Engineer',
+      'React / TypeScript Engineer',
+      'iOS Engineer',
+      'Android Engineer',
+    ],
+    roles: [
+      'Frontend Software Engineer',
+      'Senior Frontend Engineer',
+      'React / TypeScript Engineer',
+      'Web Performance Engineer',
+      'Design Engineer',
+      'UI Engineer',
+      'iOS Engineer',
+      'Android Engineer',
+      'Mobile Software Engineer',
+      'React Native Engineer',
+      'Flutter Engineer',
+    ],
+  },
+  {
+    id: 'product_design',
+    label: 'Product & Design',
+    shortLabel: 'Product & Design',
+    starterRoles: [
+      'Technical Product Manager',
+      'Product Manager',
+      'Product Designer',
+      'Technical Program Manager',
+    ],
+    roles: [
+      'Technical Product Manager',
+      'Product Manager',
+      'Senior Product Manager',
+      'AI Product Manager',
+      'Platform Product Manager',
+      'Technical Program Manager',
+      'Program Manager',
+      'Product Designer',
+      'UX Designer',
+      'UX Researcher',
+      'Design Systems Designer',
+    ],
+  },
+  {
+    id: 'quant_strategy',
+    label: 'Quant, Solutions & Strategy',
+    shortLabel: 'Quant & Solutions',
+    starterRoles: [
+      'Solutions Architect',
+      'Forward Deployed Engineer',
+      'Quantitative Developer',
+      'Developer Advocate',
+    ],
+    roles: [
+      'Solutions Architect',
+      'Cloud Solutions Architect',
+      'Forward Deployed Software Engineer',
+      'Sales Engineer',
+      'Customer Reliability Engineer',
+      'Developer Advocate',
+      'Quantitative Developer',
+      'Quantitative Researcher',
+      'Trading Systems Engineer',
+      'Technology Consultant',
+      'IT Operations Manager',
+    ],
+  },
+  {
+    id: 'internships_newgrad',
+    label: 'Internships & New Grad',
+    shortLabel: 'Intern & New Grad',
+    starterRoles: [
+      'Software Engineer Intern',
+      'DevOps / SRE Intern',
+      'Cloud Engineering Intern',
+      'Machine Learning Intern',
+      'New Grad Software Engineer',
+    ],
+    roles: [
+      'Software Engineer Intern',
+      'Backend Engineering Intern',
+      'Full Stack Engineering Intern',
+      'Frontend Engineering Intern',
+      'DevOps / SRE Intern',
+      'Cloud Engineering Intern',
+      'Platform Engineering Intern',
+      'Machine Learning Intern',
+      'AI Engineering Intern',
+      'Data Engineering Intern',
+      'Data Science Intern',
+      'Security Engineering Intern',
+      'Embedded Systems Intern',
+      'Product Management Intern',
+      'New Grad Software Engineer',
+      'Associate DevOps Engineer',
+      'Associate Site Reliability Engineer',
+      'Associate Product Manager',
+    ],
+  },
+];
+
+export const ALL_CATALOG_ROLES: Array<{ title: string; trackId: string; trackLabel: string }> = (() => {
+  const seen = new Set<string>();
+  const list: Array<{ title: string; trackId: string; trackLabel: string }> = [];
+  for (const track of ROLE_TRACKS) {
+    for (const role of track.roles) {
+      const key = role.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push({ title: role, trackId: track.id, trackLabel: track.shortLabel });
+    }
+  }
+  return list;
+})();

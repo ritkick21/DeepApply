@@ -1,0 +1,6 @@
+{
+  "name": "DeepApply",
+  "description": "Automated job discovery, flexible-location matching, AI resume tailoring, and cloud-synced application tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
